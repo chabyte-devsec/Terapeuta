@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <h2>
+    <%= title %>
+  </h2>
+  <div id="calendar"></div>
+</div>
+
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.css" rel="stylesheet">
+
+<!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/main.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/locales-all.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var calendarEl = document.getElementById('calendar');
+
+    // Convertimos el JSON que viene del backend en objeto JS
+
+
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      locale: 'es',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,timeGridWeek,timeGridDay'
+      },
+      events: eventos,
+      eventClick: function (info) {
+        // Mostrar detalles al hacer click en la cita
+        alert(
+          'Paciente: ' + info.event.title + '\n' +
+          'Motivo: ' + info.event.extendedProps.motivo + '\n' +
+          'Fecha y Hora: ' + info.event.start.toLocaleString()
+        );
+      }
+    });
+
+    calendar.render();
+  });
+</script>
+
+<style>
+  #calendar {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+</style>

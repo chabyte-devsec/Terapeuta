@@ -1,0 +1,28 @@
+<h1><%= title %></h1>
+<a href="/citas/create" class="btn btn-primary">Nueva Cita</a>
+<table class="table mt-3">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Paciente</th>
+      <th>Motivo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% citas.forEach(c => { %>
+      <tr>
+        <td><%= c.fecha.toLocaleString() %></td>
+        <td>
+          <%= c.paciente ? (c.paciente.nombre + ' ' + c.paciente.apellido) : c.nombre_paciente %>
+        </td>
+        <td><%= c.motivo %></td>
+        <td>
+          <form method="POST" action="/citas/delete/<%= c.id %>">
+            <button class="btn btn-danger btn-sm">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

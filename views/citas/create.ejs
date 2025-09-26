@@ -1,0 +1,63 @@
+<div class="container mt-4">
+    <h2>
+        <%= title %>
+    </h2>
+
+    <form action="/citas/create" method="POST">
+        <div class="mb-3">
+            <label for="pacienteSelect" class="form-label">Paciente</label>
+            <select id="pacienteSelect" name="paciente_id" class="form-select">
+                <option value="">--Nuevo paciente--</option>
+                <% pacientes.forEach(p=> { %>
+                    <option value="<%= p.id %>">
+                        <%= p.nombre %>
+                            <%= p.apellido %>
+                    </option>
+                    <% }) %>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="nombreNuevo" class="form-label">Nombre paciente nuevo</label>
+            <input type="text" id="nombreNuevo" name="nombre_nuevo" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="telefonoNuevo" class="form-label">Teléfono paciente nuevo</label>
+            <input type="text" id="telefonoNuevo" name="telefono_nuevo" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha de cita</label>
+            <input type="date" id="fecha" name="fecha" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="hora" class="form-label">Hora de cita</label>
+            <input type="time" id="hora" name="hora" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="motivo" class="form-label">Motivo</label>
+            <textarea id="motivo" name="motivo" class="form-control" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar cita</button>
+    </form>
+</div>
+
+<script>
+    const select = document.getElementById('pacienteSelect');
+    const nombreNuevo = document.getElementById('nombreNuevo');
+    const telefonoNuevo = document.getElementById('telefonoNuevo');
+
+    select.addEventListener('change', () => {
+        if (select.value) { // paciente existente
+            nombreNuevo.disabled = true;
+            telefonoNuevo.disabled = true;
+        } else { // nuevo paciente
+            nombreNuevo.disabled = false;
+            telefonoNuevo.disabled = false;
+        }
+    });
+</script>

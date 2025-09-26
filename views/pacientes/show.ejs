@@ -1,0 +1,56 @@
+<div class="container mt-4">
+    <h2>
+        <%= title %>: <%= paciente.nombre %>
+                <%= paciente.apellido %>
+    </h2>
+
+    <div class="mb-3">
+        <a href="/pacientes" class="btn btn-secondary">Volver a la lista</a>
+        <a href="/consultas/crear?pacienteId=<%= paciente.id %>" class="btn btn-primary">Agregar Consulta</a>
+    </div>
+
+    <h3>Consultas</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Motivo</th>
+                <th>Notas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (consultas && consultas.length> 0) { %>
+                <% consultas.forEach(c=> { %>
+                    <tr>
+                        <td>
+                            <%= c.fecha ? new Date(c.fecha).toISOString().split('T')[0] : '' %>
+                        </td>
+                        <td>
+                            <%= c.motivo %>
+                        </td>
+                        <td>
+                            <%= c.notas %>
+                        </td>
+                        <td>
+                            <!-- Botón Editar -->
+                            <a href="/consultas/editar/<%= c.id %>" class="btn btn-warning btn-sm">Editar</a>
+
+                            <!-- Botón Eliminar -->
+                            <form action="/consultas/eliminar/<%= c.id %>" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Seguro que deseas eliminar esta consulta?')">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    <% }) %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="4" class="text-center">No hay consultas registradas.</td>
+                            </tr>
+                            <% } %>
+        </tbody>
+    </table>
+</div>

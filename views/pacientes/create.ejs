@@ -1,0 +1,26 @@
+<h1>Agregar Paciente</h1>
+
+<form action="/pacientes/crear" method="POST">
+  <div class="mb-3">
+    <label>Nombre</label>
+    <input type="text" name="nombre" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Apellido</label>
+    <input type="text" name="apellido" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Fecha de Nacimiento</label>
+    <input type="date" name="fecha_nacimiento" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Teléfono</label>
+    <input type="text" name="telefono" class="form-control">
+  </div>
+  <div class="mb-3">
+    <label>Correo</label>
+    <input type="email" name="correo" class="form-control">
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="/pacientes" class="btn btn-secondary">Cancelar</a>
+</form>

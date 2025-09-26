@@ -1,0 +1,50 @@
+<div class="container my-4">
+    <h1 class="mb-4">Dashboard del Consultorio</h1>
+
+    <div class="row g-4">
+        <!-- Últimos Pacientes -->
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Últimos Pacientes</h5>
+                    <a href="/pacientes/crear" class="btn btn-sm btn-primary">Agregar</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <% pacientes.forEach(p=> { %>
+                        <li class="list-group-item">
+                            <%= p.nombre %>
+                                <%= p.apellido %>
+                        </li>
+                        <% }) %>
+                            <% if(pacientes.length===0){ %>
+                                <li class="list-group-item text-center">No hay pacientes registrados.</li>
+                                <% } %>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Últimas Consultas -->
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Últimas Consultas</h5>
+                    <a href="/consultas/crear" class="btn btn-sm btn-success">Agregar</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <% consultas.forEach(c=> { %>
+                        <li class="list-group-item">
+                            <strong>
+                                <%= c.fecha %>:
+                            </strong>
+                            <%= c.Paciente.nombre %>
+                                <%= c.Paciente.apellido %> - <%= c.motivo %>
+                        </li>
+                        <% }) %>
+                            <% if(consultas.length===0){ %>
+                                <li class="list-group-item text-center">No hay consultas registradas.</li>
+                                <% } %>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

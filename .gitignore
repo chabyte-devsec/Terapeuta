@@ -1,0 +1,7 @@
+# Dependencias de paquetes
+/node_modules
+/vendor
+
+# Archivos de logs y temporales
+*.log
+.env

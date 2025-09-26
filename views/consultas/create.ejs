@@ -1,0 +1,27 @@
+<h1>Agregar Consulta</h1>
+
+<form action="/consultas/crear" method="POST">
+  <div class="mb-3">
+    <label>Paciente</label>
+    <select name="pacienteId" class="form-control" required>
+      <option value="">Selecciona un paciente</option>
+      <% pacientes.forEach(p => { %>
+        <option value="<%= p.id %>"><%= p.nombre %> <%= p.apellido %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Fecha</label>
+    <input type="date" name="fecha" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Motivo</label>
+    <input type="text" name="motivo" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Notas</label>
+    <textarea name="notas" class="form-control"></textarea>
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+  <a href="/consultas" class="btn btn-secondary">Cancelar</a>
+</form>

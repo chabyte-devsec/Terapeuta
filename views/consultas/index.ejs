@@ -1,0 +1,36 @@
+<h1>Lista de Consultas</h1>
+<a href="/consultas/crear" class="btn btn-primary mb-3">Agregar Nueva Consulta</a>
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Paciente</th>
+      <th>Motivo</th>
+      <th>Notas</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (consultas.length > 0) { %>
+      <% consultas.forEach(consulta => { %>
+        <tr>
+          <td><%= consulta.fecha %></td>
+          <td><%= consulta.Paciente.nombre %> <%= consulta.Paciente.apellido %></td>
+          <td><%= consulta.motivo %></td>
+          <td><%= consulta.notas %></td>
+          <td>
+            <a href="/consultas/editar/<%= consulta.id %>" class="btn btn-warning btn-sm">Editar</a>
+            <form action="/consultas/eliminar/<%= consulta.id %>" method="POST" style="display:inline;">
+              <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr>
+        <td colspan="5" class="text-center">No hay consultas registradas.</td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
